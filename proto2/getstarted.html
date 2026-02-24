@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Edu-Sphere Hub · get started</title>
+  <!-- Tailwind + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* custom smooth behaviors & micro-interactions */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: linear-gradient(145deg, #f8fcff 0%, #eaf5f0 100%);
+    }
+    /* card hover effects & motion */
+    .feature-card {
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      will-change: transform, box-shadow;
+    }
+    .feature-card:hover {
+      transform: translateY(-10px) scale(1.01);
+      box-shadow: 0 30px 45px -20px rgba(0, 90, 120, 0.4), 0 10px 20px -5px rgba(0, 70, 90, 0.2);
+    }
+    .btn-glow {
+      transition: all 0.25s ease;
+      background: linear-gradient(115deg, #0b5e7c, #148c7c);
+      background-size: 120% auto;
+    }
+    .btn-glow:hover {
+      transform: scale(1.05) translateY(-3px);
+      box-shadow: 0 25px 35px -12px #0f766e, 0 0 0 2px rgba(20, 168, 150, 0.5);
+      background-position: right center;
+    }
+    /* fade-in on scroll (intersection observer) */
+    .fade-scroll {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* glassmorphism for cards (exactly like image: clean white with light shadow) */
+    .card-glass {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-right-color: rgba(220, 240, 250, 0.6);
+      border-bottom-color: rgba(200, 230, 245, 0.6);
+      box-shadow: 0 15px 30px -12px rgba(0, 70, 90, 0.15);
+    }
+    /* footer separator */
+    .footer-line {
+      background: linear-gradient(90deg, transparent, #a0cfd5, transparent);
+    }
+    /* mobile specific fine-tune */
+    @media (max-width: 640px) {
+      .feature-card {
+        backdrop-filter: blur(4px);
+      }
+      .btn-glow:hover {
+        transform: scale(1.02);
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-gray-800 min-h-screen flex flex-col">
+
+  <!-- main container (fixed with max-width for desktop, fluid for mobile) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 md:px-12 py-6 md:py-10">
+
+    <!-- ========== header / nav (light weight, just as in screenshot) ========= -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 md:mb-12 fade-scroll" id="header-fade">
+      <!-- left: logo + brand name (exactly like image) -->
+      <div class="flex items-center gap-3">
+        <!-- logo image: logoedu.jpeg (from your desktop, we use a data fallback but you must replace with actual path) -->
+        <img src="logo1.jpeg" alt="Edu-Sphere logo" 
+             class="w-28 h-28 md:w-19 md:h-19 rounded-xl shadow-md object-cover border border-white/50"
+             onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%23148c7c\'/%3E%3Ctext x=\'50\' y=\'70\' font-size=\'50\' text-anchor=\'middle\' fill=\'white\' font-family=\'Arial\'%3EE%3C/text%3E%3C/svg%3E';">
+        <span class="text-xl md:text-2xl font-semibold text-teal-800 tracking-tight">Edu-Sphere Hub</span>
+      </div>
+      <!-- placeholder right side (nothing, as per screenshot just the logo+name) -->
+      <div></div>
+    </div>
+
+    <!-- ========== hero section (exact replica) ========= -->
+    <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center mb-16 md:mb-24 fade-scroll" id="hero-fade">
+      <!-- left text -->
+      <div class="space-y-5">
+        <h1 class="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-bold leading-tight text-gray-900">
+          <span class="text-teal-700">Edu-Sphere</span> Hub
+        </h1>
+        <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-xl">
+          A modern student document submission portal for colleges. Manage assignments, track submissions, and streamline academic workflows — all in one place.
+        </p>
+        <!-- get started button (exact style: rounded-full teal gradient) -->
+        <div class="pt-3">
+          <a href="#" class="btn-glow inline-flex items-center gap-3 text-white text-lg sm:text-xl px-10 py-4 md:px-12 md:py-5 rounded-full shadow-2xl transition-all duration-300 group">
+            <span>Get Started</span>
+            <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform duration-200"></i>
+          </a>
+        </div>
+        <!-- subtle note (as in screenshot there is a dash, but we keep minimal) -->
+      </div>
+      <!-- right: decorative image (blob/abstract) – exactly like the screenshot (teal abstract shape) -->
+      <div class="hidden md:flex justify-center items-center">
+        <div class="relative w-64 h-64 lg:w-80 lg:h-80">
+          <!-- main blob (exactly as in image: overlapping circles and dots) -->
+          <div class="absolute inset-0 bg-gradient-to-tr from-teal-300/30 to-cyan-300/30 rounded-full blur-3xl -z-10"></div>
+          <div class="absolute top-5 left-5 w-40 h-40 bg-teal-200/50 rounded-full mix-blend-multiply filter blur-xl"></div>
+          <div class="absolute bottom-5 right-5 w-40 h-40 bg-cyan-200/50 rounded-full mix-blend-multiply filter blur-xl"></div>
+          <!-- central minimalist "document" icon to mimic screenshot vibe -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-white/60 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/70 flex items-center justify-center">
+            <i class="fas fa-file-alt text-5xl text-teal-600/70"></i>
+          </div>
+          <!-- floating dots (like screenshot) -->
+          <div class="absolute top-10 right-10 w-3 h-3 bg-teal-400 rounded-full"></div>
+          <div class="absolute bottom-16 left-6 w-2 h-2 bg-cyan-400 rounded-full"></div>
+        </div>
+      </div>
+      <!-- mobile version simplified (consistent) -->
+      <div class="flex md:hidden justify-center mt-6">
+        <div class="w-40 h-40 bg-gradient-to-br from-teal-100 to-cyan-100 rounded-full flex items-center justify-center shadow-xl">
+          <i class="fas fa-cloud-upload-alt text-5xl text-teal-600"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== "Everything You Need" section (exact copy) ========= -->
+    <div class="text-center mb-10 md:mb-16 fade-scroll" id="title-fade">
+      <h2 class="text-3xl md:text-4xl font-semibold text-gray-800 inline-block border-b-4 border-teal-300 pb-2 px-4">Everything You Need</h2>
+    </div>
+
+    <!-- ========== feature grid (6 cards exactly like image) ========= -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16 md:mb-24">
+      
+      <!-- card 1: Easy Submissions -->
+      <div class="feature-card card-glass p-6 md:p-7 rounded-3xl transition-all fade-scroll">
+        <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-700 text-3xl mb-5 shadow-sm">📤</div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Easy Submissions</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Upload assignments in PDF, PPT, DOCX, or ZIP with drag-and-drop ease.</p>
+      </div>
+
+      <!-- card 2: Role-Based Access -->
+      <div class="feature-card card-glass p-6 md:p-7 rounded-3xl transition-all fade-scroll">
+        <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-700 text-3xl mb-5">🔐</div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Role-Based Access</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Separate dashboards for Admin, Teachers, and Students with secure access.</p>
+      </div>
+
+      <!-- card 3: Assignment Tracking -->
+      <div class="feature-card card-glass p-6 md:p-7 rounded-3xl transition-all fade-scroll">
+        <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-700 text-3xl mb-5">📋</div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Assignment Tracking</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Create, manage, and track assignments with deadlines and status badges.</p>
+      </div>
+
+      <!-- card 4: Real-Time Analytics -->
+      <div class="feature-card card-glass p-6 md:p-7 rounded-3xl transition-all fade-scroll">
+        <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-700 text-3xl mb-5">📊</div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Real-Time Analytics</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Monitor submissions, pending reviews, and active users at a glance.</p>
+      </div>
+
+      <!-- card 5: User Management -->
+      <div class="feature-card card-glass p-6 md:p-7 rounded-3xl transition-all fade-scroll">
+        <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-700 text-3xl mb-5">👥</div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">User Management</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Admin can manage all students, teachers, subjects, and assignments.</p>
+      </div>
+
+      <!-- card 6: Feedback & Marks -->
+      <div class="feature-card card-glass p-6 md:p-7 rounded-3xl transition-all fade-scroll">
+        <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-700 text-3xl mb-5">💬</div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Feedback & Marks</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Teachers provide marks and written feedback on every submission.</p>
+      </div>
+    </div>
+
+    <!-- ========== bottom separator line (as in image) ========= -->
+    <div class="footer-line h-px w-full max-w-2xl mx-auto my-8 opacity-40"></div>
+
+    <!-- ========== footer (exactly as screenshot: copy) ========= -->
+    <footer class="text-center text-gray-500 text-sm py-6 md:py-8 space-y-2 fade-scroll" id="footer-fade">
+      <p class="font-medium text-gray-600">Edu-Sphere Hub</p>
+      <p>© 2026 Edu-Sphere Hub. Built for modern education.</p>
+    </footer>
+
+  </main>
+
+  <!-- Intersection Observer for scroll animations (fade-scroll) -->
+  <script>
+    (function() {
+      // wait for DOM
+      document.addEventListener('DOMContentLoaded', function() {
+        const fadeElements = document.querySelectorAll('.fade-scroll');
+        if (fadeElements.length === 0) return;
+        
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              // optional: unobserve after becoming visible
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -20px 0px' }); // slightly before entering
+        
+        fadeElements.forEach(el => observer.observe(el));
+        
+        // also manually trigger for elements already visible (just in case)
+        fadeElements.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 100) {
+            el.classList.add('visible');
+            observer.unobserve(el); // stop observing
+          }
+        });
+      });
+    })();
+  </script>
+
+  <!-- tiny fix to ensure images with error show the fallback, but also if logoedu.jpeg exists it will be used -->
+  <script>
+    // if you want to replace the fallback with a specific placeholder style, it's already inline.
+    console.log('getstart.html — exact replica of Edu-Sphere Hub landing page');
+  </script>
+
+  <!-- additional hover micro‑interactions on cards via css, already included. 
+       also make sure mobile view is crisp: -->
+  <style>
+    /* extra mobile tweaks to match screenshot exactly (text sizes, spacing) */
+    @media (max-width: 480px) {
+      .feature-card p {
+        font-size: 0.8125rem;
+      }
+      h1 {
+        font-size: 2.5rem;
+        line-height: 1.2;
+      }
+      .btn-glow {
+        font-size: 1.1rem;
+        padding: 0.9rem 2.2rem;
+      }
+    }
+    /* ensure images don't overflow */
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    /* as the screenshot shows a subtle white card background, we reinforce */
+    .card-glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+    }
+    /* smooth entrance for hero */
+    .fade-scroll {
+      transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+  </style>
+
+  <!-- ========== note: logo image file = logoedu.jpeg ========= -->
+  <!-- make sure logoedu.jpeg is in same folder as this getstart.html, otherwise it shows fallback "E" icon with green circle. 
+       For 100% exact match, replace the src with your actual image path. -->
+</body>
+</html>
